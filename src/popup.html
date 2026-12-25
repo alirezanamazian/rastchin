@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Rastchin</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <form>
+      <header>
+        <img src="icons/48.png" alt="" width="24" height="24" />
+        <h1>Rastchin</h1>
+        <label><span data-t="enable"></span><input type="checkbox" role="switch" name="enable" /></label>
+      </header>
+      <section id="access" hidden><p data-t="access"></p><button type="button" data-t="openDetails"></button></section>
+      <fieldset id="options">
+        <label class="row"><span data-t="centered"></span><input type="checkbox" role="switch" name="centered" /></label>
+        <label class="row"><span data-t="refresh"></span><input type="checkbox" role="switch" name="refresh" /></label>
+        <label class="row"><span data-t="folders"></span><input type="checkbox" role="switch" name="folders" /></label>
+        <fieldset class="row">
+          <legend data-t="theme"></legend>
+          <div class="segments">
+            <label><input type="radio" name="theme" value="auto" /><span data-t="auto"></span></label>
+            <label><input type="radio" name="theme" value="light" /><span data-t="light"></span></label>
+            <label><input type="radio" name="theme" value="dark" /><span data-t="dark"></span></label>
+          </div>
+        </fieldset>
+        <label class="row">
+          <span data-t="language"></span>
+          <span class="select"><select name="language"><option value="en">English</option><option value="fa">فارسی</option></select></span>
+        </label>
+        <details>
+          <summary class="row"><span data-t="plugins"></span><output id="count"></output></summary>
+          <div id="plugins"></div>
+        </details>
+      </fieldset>
+      <button type="button" id="reset" data-t="reset"></button>
+    </form>
+    <script src="popup.js"></script>
+  </body>
+</html>
