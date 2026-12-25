@@ -68,6 +68,6 @@ Load the `dist` folder as above. `npm test` builds the extension and checks it i
 
 ## Credits
 
-The feature list follows [Markdown Reader](https://github.com/md-reader/md-reader). Rastchin is a separate project with its own code. It stands on [markdown-it](https://github.com/markdown-it/markdown-it), [highlight.js](https://highlightjs.org), [KaTeX](https://katex.org), [Mermaid](https://mermaid.js.org) and [DOMPurify](https://github.com/cure53/DOMPurify). Their licenses ship with every build.
+Rastchin is built with [markdown-it](https://github.com/markdown-it/markdown-it), [highlight.js](https://highlightjs.org), [KaTeX](https://katex.org), [Mermaid](https://mermaid.js.org) and [DOMPurify](https://github.com/cure53/DOMPurify). Their licenses ship with every build.
 
 [MIT](LICENSE)

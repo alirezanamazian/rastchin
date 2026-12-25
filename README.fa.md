@@ -74,7 +74,7 @@ npm run build
 
 ## قدردانی
 
-فهرست امکانات از [Markdown Reader](https://github.com/md-reader/md-reader) الگو گرفته است. راست‌چین پروژه‌ای جداست و کد خودش را دارد. این کتابخانه‌ها در آن به کار رفته‌اند: [markdown-it](https://github.com/markdown-it/markdown-it)، [highlight.js](https://highlightjs.org)، [KaTeX](https://katex.org)، [Mermaid](https://mermaid.js.org) و [DOMPurify](https://github.com/cure53/DOMPurify). مجوز همهٔ آن‌ها همراه هر نسخه هست.
+این کتابخانه‌ها در راست‌چین به کار رفته‌اند: [markdown-it](https://github.com/markdown-it/markdown-it)، [highlight.js](https://highlightjs.org)، [KaTeX](https://katex.org)، [Mermaid](https://mermaid.js.org) و [DOMPurify](https://github.com/cure53/DOMPurify). مجوز همهٔ آن‌ها همراه هر نسخه هست.
 
 [مجوز MIT](LICENSE)
 
