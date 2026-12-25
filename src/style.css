@@ -100,7 +100,7 @@
 .rastchin-shade { display: none; }
 
 /* A document may style itself, but it must not reach over the header and the sidebar. */
-@media screen { .rastchin :is(main, .rastchin-list) { contain: layout paint; } }
+@media screen { .rastchin :is(main, .rastchin-list) { contain: layout paint; } .rastchin main { overflow: auto hidden; } }
 
 /* Page */
 .rastchin main { padding: 40px 32px 120px; }
@@ -132,16 +132,16 @@
 .rastchin article hr { border: 0; border-top: 1px solid var(--line); margin: 2.2em 0; }
 .rastchin article img { max-width: 100%; height: auto; }
 .rastchin article blockquote { margin-inline: 0; padding-inline: 1em 0; color: var(--muted); border-inline-start: 3px solid var(--line); }
-.rastchin article .alert {
+.rastchin article .alert[data-kind] {
   --tone: var(--note); padding: 0.75em 1.1em; color: var(--text); border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
   border-radius: 7px; background: color-mix(in srgb, var(--tone) 7%, transparent);
 }
-.rastchin article .alert::before { content: attr(data-title); font-weight: 700; color: var(--tone); }
+.rastchin article .alert[data-kind]::before { content: attr(data-title); font-weight: 700; color: var(--tone); }
 .rastchin article .alert[data-kind='tip'] { --tone: var(--tip); }
 .rastchin article .alert[data-kind='important'] { --tone: var(--important); }
 .rastchin article .alert[data-kind='warning'] { --tone: var(--warning); }
 .rastchin article .alert[data-kind='caution'] { --tone: var(--caution); }
-.rastchin article .alert > * { margin-block: 0.3em; }
+.rastchin article .alert[data-kind] > * { margin-block: 0.3em; }
 .rastchin article .table-box { margin-block: 1em; overflow-x: auto; }
 .rastchin article table { border-collapse: collapse; font-size: 0.94em; font-variant-numeric: tabular-nums; }
 .rastchin article :is(th, td) { padding: 0.45em 0.9em; border: 1px solid var(--line); }

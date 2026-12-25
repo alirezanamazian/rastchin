@@ -32,7 +32,7 @@
 
 ## نصب
 
-1. فایل `rastchin-1.0.0.zip` را از [آخرین نسخه](https://github.com/alirezanamazian/rastchin/releases/latest) دانلود کن و در یک جای ثابت از حالت فشرده دربیاور. کروم هر بار که باز می‌شود افزونه را از همان پوشه می‌خواند.
+1. فایل `rastchin-1.0.1.zip` را از [آخرین نسخه](https://github.com/alirezanamazian/rastchin/releases/latest) دانلود کن و در یک جای ثابت از حالت فشرده دربیاور. کروم هر بار که باز می‌شود افزونه را از همان پوشه می‌خواند.
 2. صفحهٔ `chrome://extensions` را باز کن و **Developer mode** را روشن کن.
 3. روی **Load unpacked** بزن و همان پوشه را انتخاب کن.
 4. در راست‌چین روی **Details** بزن و **Allow access to file URLs** را روشن کن. بدون آن فایل‌های محلی باز نمی‌شوند.

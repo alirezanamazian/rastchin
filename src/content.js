@@ -79,6 +79,14 @@ async function findDocument(settings) {
 
 const SEARCH_LIMIT = 200 // folders
 
+/** The top folder of the tree in this browser tab. Chrome throws here when the user blocks site data. */
+function savedTop(top) {
+  try {
+    if (top) sessionStorage.rastchinTop = top
+    return sessionStorage.rastchinTop
+  } catch {}
+}
+
 function show({ here, source }, settings) {
   const t = translator(settings.language)
   const root = document.documentElement
@@ -134,7 +142,7 @@ function show({ here, source }, settings) {
     )
   }
   function showTree(top) {
-    sessionStorage.rastchinTop = top
+    savedTop(top)
     const tree = h('div')
     const heading = h('div', { className: 'rastchin-folder', title: decode(top.slice(7)) }, h('bdi', { textContent: nameOf(top) || '/' }))
     const goUp = () => {
@@ -270,7 +278,8 @@ function show({ here, source }, settings) {
     }
     const article = render(source, settings.plugins)
     root.dir = article.dir
-    headings = [...article.querySelectorAll('h1, h2, h3, h4, h5, h6')]
+    // A heading without words or an image description has nothing to show in the contents list.
+    headings = [...article.querySelectorAll('h1, h2, h3, h4, h5, h6')].filter((el) => headingText(el) || el.querySelector('img[alt]:not([alt=""])'))
     document.title = (headings[0] && headingText(headings[0])) || nameOf(here)
     contentsBox.hidden = !headings.length || raw
     contents.replaceChildren(
@@ -278,13 +287,13 @@ function show({ here, source }, settings) {
         const a = h('a', { href: `#${encodeURIComponent(heading.id)}`, onclick: () => setDrawer(false) })
         for (const node of heading.childNodes) a.append(node.cloneNode(true))
         for (const mark of a.querySelectorAll('.footnote-ref')) mark.remove()
-        for (const inner of a.querySelectorAll('a, img')) inner.replaceWith(...inner.childNodes)
+        for (const inner of a.querySelectorAll('a, img')) inner.replaceWith(...(inner.alt ? [inner.alt] : inner.childNodes))
         for (const el of a.querySelectorAll('[id]')) el.removeAttribute('id')
         a.style.setProperty('--level', heading.tagName[1] - 1)
         return a
       }),
     )
-    for (const alert of article.querySelectorAll('.alert')) alert.dataset.title = t(alert.dataset.kind)
+    for (const alert of article.querySelectorAll('.alert[data-kind]')) alert.dataset.title = t(alert.dataset.kind)
     applyFilter()
     if (raw) {
       const share = root.dir === 'rtl' ? 0.15 : 0.51
@@ -390,7 +399,7 @@ function show({ here, source }, settings) {
   applySettings()
   draw()
   if (isFile) {
-    const saved = sessionStorage.rastchinTop
+    const saved = savedTop()
     showTree(saved && here.startsWith(saved) ? saved : folder)
   }
   // Reload and Back return to the place that was being read, not to the heading.

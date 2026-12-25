@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
+  "minimum_chrome_version": "123",
   "name": "Rastchin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shows Markdown files with automatic right-to-left support for Persian, Arabic and Hebrew.",
   "permissions": [
     "storage"

@@ -30,7 +30,7 @@ Everything runs on your computer. Rastchin has no account and no server, and it 
 
 ## Install
 
-1. Download `rastchin-1.0.0.zip` from the [latest release](https://github.com/alirezanamazian/rastchin/releases/latest) and unzip it somewhere permanent. Chrome reads the extension from that folder every time it starts.
+1. Download `rastchin-1.0.1.zip` from the [latest release](https://github.com/alirezanamazian/rastchin/releases/latest) and unzip it somewhere permanent. Chrome reads the extension from that folder every time it starts.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the unzipped folder.
 4. Open **Details** on Rastchin and turn on **Allow access to file URLs**. Local files won't open without it.

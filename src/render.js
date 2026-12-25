@@ -27,9 +27,9 @@ const MARKDOWN_IT_PLUGINS = {
   Katex: [texmath, { engine: katex, delimiters: 'dollars', katexOptions: { throwOnError: false } }],
 }
 
-// Like the plugin's own rule, but $HOME/bin:$PATH stays text and a formula never contains a bare $.
+// Like the plugin's own rule, but $HOME/bin:$PATH and prices in any digits ($۵-$۱۰) stay text, and a formula never contains a bare $.
 texmath.rules.dollars.inline.find((rule) => rule.name === 'math_inline').rex =
-  /\$(?!\s)(?![A-Za-z_]{2,}[^$]*\$[A-Za-z_])((?:\\.|[^\\$\n])+?)(?<!\s)\$/gy
+  /(?<!\p{Nd})\$(?!\s)(?![A-Za-z_]{2,}[^$]*\$[A-Za-z_])((?:\\.|[^\\$\n])+?)(?<!\s)\$(?!\p{Nd})/guy
 
 function createParser(plugins) {
   const md = new MarkdownIt({ html: true, linkify: true })
@@ -37,7 +37,7 @@ function createParser(plugins) {
     // C++11 and a==b keep their symbols: ++ and == do not mark text between two Latin letters or digits.
     scanDelims(start, canSplitWord) {
       const found = super.scanDelims(start, canSplitWord)
-      const inWord = '+='.includes(this.src[start]) && /[A-Za-z0-9]/.test(this.src[start - 1]) && /[A-Za-z0-9]/.test(this.src[start + found.length])
+      const inWord = '+='.includes(this.src[start]) && /[A-Za-z0-9]/.test(this.src[start - 1] ?? '') && /[A-Za-z0-9]/.test(this.src[start + found.length] ?? '')
       return inWord ? { ...found, can_open: false, can_close: false } : found
     }
   }

@@ -169,6 +169,34 @@ try {
   await check('original text copies unchanged', `getSelection().selectAllChildren(document.querySelector('.rastchin-raw')), getSelection().toString().startsWith('---\\n---\\n\\n# فرمول')`, true, edge)
   await check('code in the original text', `[...document.querySelectorAll('.rastchin-raw div')].filter((e) => /const a|^ +}/.test(e.textContent)).map((e) => e.dir)`, ['ltr', 'ltr'], edge)
 
+  const mix = join(temp, 'mix.md')
+  await writeFile(mix, `# ![Logo](x.png)
+
+# ![](y.png)
+
+==Start== of a line and its ==end==
+
+++all++
+
+بین $۱۰/$۲۰ و $۵-$۱۰ است.
+
+بین ۵$/۱۰$ و $x$ است.
+
+<div class="alert alert-info">Own box</div>
+
+<div id="wide" style="width:1200px">Wide</div>
+
+## Last
+`)
+  const mixed = await open(pathToFileURL(mix).href)
+  await mixed.until(`!!document.querySelector('article h2')`)
+  await check('English highlight at the edge of a line', `[...document.querySelectorAll('article :is(mark, ins)')].map((e) => e.textContent)`, ['Start', 'end', 'all'], mixed)
+  await check('prices in Persian digits', `[document.querySelectorAll('article .katex').length, document.querySelector('article').textContent.split('$').length]`, [1, 7], mixed)
+  await check('own alert class', `[document.querySelector('article .alert').dataset.title ?? null, getComputedStyle(document.querySelector('article .alert'), '::before').content]`, [null, 'none'], mixed)
+  await check('image headings in the contents', `[...document.querySelectorAll('nav[aria-label=Contents] a')].map((e) => e.textContent)`, ['Logo', 'Last'], mixed)
+  await mixed.size(390, 800)
+  await check('wide content scrolls inside the page', `(m => { m.scrollLeft = 1e4; return [m.scrollLeft > 0, document.querySelector('#wide').getBoundingClientRect().right <= innerWidth, document.documentElement.scrollWidth <= innerWidth, getComputedStyle(m).height === m.scrollHeight + 'px' || m.scrollHeight <= m.offsetHeight] })(document.querySelector('main'))`, [true, true, true, true], mixed)
+
   const popup = await open(`chrome-extension://${extension}/popup.html`)
   await popup.until(`document.querySelector('h1') && document.querySelector('[name=enable]').checked`)
   await check('file access is on', `document.getElementById('access').hidden`, true, popup)

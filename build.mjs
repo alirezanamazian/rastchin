@@ -12,7 +12,7 @@ manifest.content_scripts[0].matches.push('file:///*/') // folders
 await writeFile('dist/manifest.json', JSON.stringify(manifest, null, 2))
 for (const file of ['background.js', 'popup.html', 'popup.css', 'icons']) await cp(`src/${file}`, `dist/${file}`, { recursive: true })
 
-const options = { bundle: true, minify: true, legalComments: 'none', target: 'chrome120', metafile: true }
+const options = { bundle: true, minify: true, legalComments: 'none', target: 'chrome123', metafile: true }
 const main = await build({ ...options, entryPoints: ['src/content.js', 'src/popup.js'], format: 'iife', outdir: 'dist' })
 const diagrams = await build({ ...options, stdin: { contents: 'export { default } from "mermaid"', resolveDir: '.' }, format: 'esm', outfile: 'dist/mermaid.js' })
 
